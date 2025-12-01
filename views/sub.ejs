@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.classless.min.css"
+    />
+    <link href="/css/style.css" rel="stylesheet" />
+    <title>/<%= subname %> - Subgroup</title>
+  </head>
+  <body>
+    <main>
+      <div class="authOptions">
+        <div>
+          <h1>/<%= subname %></h1>
+        </div>
+        <div>
+          <a href="/posts">Home</a>
+          <a href="/subs/list">All Subs</a>
+          <% if (user) { %>
+          <span>Logged in as <strong><%= user.uname %></strong></span>
+          <% } else { %>
+          <a role="button" href="/auth/login">Login</a>
+          <% } %>
+        </div>
+      </div>
+
+      <% if (!posts || posts.length === 0) { %>
+      <p>No posts in this sub yet.</p>
+      <% } %>
+
+      <ul class="post-list">
+        <% posts.forEach(function (post) { %>
+        <% 
+          const votes = post.votes || [];
+          const score = typeof post.score === "number"
+            ? post.score
+            : votes.reduce((sum, v) => sum + v.value, 0);
+
+          let myVote = 0;
+          if (user && votes.length > 0) {
+            const found = votes.find((v) => v.user_id === user.id);
+            myVote = found ? found.value : 0;
+          }
+        %>
+        <li class="post-row">
+          <div class="vote-box">
+            <% if (user) { %>
+            <form action="/posts/vote/<%= post.id %>" method="post">
+              <button
+                type="submit"
+                name="setvoteto"
+                value="<%= myVote === 1 ? 0 : 1 %>"
+                class="vote-button <%= myVote === 1 ? 'active-vote' : '' %>"
+              >
+                +
+              </button>
+              <div class="vote-score"><%= score %></div>
+              <button
+                type="submit"
+                name="setvoteto"
+                value="<%= myVote === -1 ? 0 : -1 %>"
+                class="vote-button <%= myVote === -1 ? 'active-vote' : '' %>"
+              >
+                -
+              </button>
+            </form>
+            <% } else { %>
+            <div class="vote-score"><%= score %></div>
+            <% } %>
+          </div>
+
+          <div class="post-main">
+            <a href="/posts/show/<%= post.id %>"><%= post.title %></a>
+            <% if (post.link) { %>
+            <small>
+              <a href="<%= post.link %>" target="_blank" rel="noopener">
+                (link)
+              </a>
+            </small>
+            <% } %>
+
+            <div class="post-meta">
+              Posted by <strong><%= post.creator.uname %></strong>
+              ·
+              <small>
+                <%= new Date(post.timestamp).toLocaleString() %>
+              </small>
+            </div>
+          </div>
+        </li>
+        <% }) %>
+      </ul>
+    </main>
+  </body>
+</html>

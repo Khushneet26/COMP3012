@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.classless.min.css"
+    />
+    <link href="/css/style.css" rel="stylesheet" />
+    <title>Delete Post</title>
+  </head>
+  <body>
+    <main>
+      <div class="authOptions">
+        <h1>Delete Post</h1>
+        <div>
+          <a href="/posts/show/<%= post.id %>">Back to post</a>
+        </div>
+      </div>
+
+      <article class="post-detail">
+        <h2><%= post.title %></h2>
+        <p>Are you sure you want to delete this post? This action cannot be undone.</p>
+      </article>
+
+      <form action="/posts/delete/<%= post.id %>" method="post">
+        <button type="submit" name="action" value="confirm">
+          Yes, delete it
+        </button>
+        <button
+          type="submit"
+          name="action"
+          value="cancel"
+          class="secondary"
+        >
+          Cancel
+        </button>
+      </form>
+    </main>
+  </body>
+</html>

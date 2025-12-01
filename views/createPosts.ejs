@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.classless.min.css"
+    />
+    <link href="/css/style.css" rel="stylesheet" />
+    <title><%= mode === "edit" ? "Edit Post" : "Create Post" %></title>
+  </head>
+  <body>
+    <main>
+      <div class="authOptions">
+        <h1><%= mode === "edit" ? "Edit Post" : "Create Post" %></h1>
+        <div>
+          <a href="/posts">Home</a>
+          <a href="/subs/list">Subgroups</a>
+        </div>
+      </div>
+
+      <% if (error) { %>
+      <p class="error"><%= error %></p>
+      <% } %>
+
+      <form
+        action="<%= mode === "edit" ? '/posts/edit/' + postId : '/posts/create' %>"
+        method="post"
+      >
+        <label for="title">
+          Title
+          <input
+            type="text"
+            id="title"
+            name="title"
+            value="<%= form.title || '' %>"
+            placeholder="Give your post a clear title"
+          />
+        </label>
+
+        <label for="link">
+          Link
+          <input
+            type="url"
+            id="link"
+            name="link"
+            value="<%= form.link || '' %>"
+            placeholder="https://example.com"
+          />
+        </label>
+
+        <label for="description">
+          Description
+          <textarea
+            id="description"
+            name="description"
+            rows="4"
+            placeholder="Optional extra details about your post"
+          ><%= form.description || '' %></textarea>
+        </label>
+
+        <label for="subgroup">
+          Subgroup
+          <input
+            type="text"
+            id="subgroup"
+            name="subgroup"
+            value="<%= form.subgroup || '' %>"
+            placeholder="e.g. food, coding, vancouver"
+          />
+        </label>
+
+        <button type="submit">
+          <%= mode === "edit" ? "Save changes" : "Create post" %>
+        </button>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.classless.min.css"
+    />
+    <link href="/css/style.css" rel="stylesheet" />
+    <title><%= post.title %></title>
+  </head>
+  <body>
+    <main>
+      <!-- TOP NAV -->
+      <div class="authOptions">
+        <div>
+          <a href="/posts">Home</a>
+          <a href="/subs/list">Subgroups</a>
+        </div>
+        <div>
+          <% if (user) { %>
+            <span>Logged in as <strong><%= user.uname %></strong></span>
+            <form action="/auth/logout" method="get" style="display:inline;">
+              <button type="submit">Logout</button>
+            </form>
+          <% } else { %>
+            <a role="button" href="/auth/login">Login</a>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- MAIN POST -->
+      <article class="post-detail">
+        <% 
+          const votes = post.votes || [];
+          const score = typeof post.score === "number"
+            ? post.score
+            : votes.reduce((sum, v) => sum + v.value, 0);
+
+          let myVote = userVote || 0;
+        %>
+
+        <header class="post-detail-header">
+          <!-- VOTE BOX -->
+          <div class="vote-box">
+            <% if (user) { %>
+              <form action="/posts/vote/<%= post.id %>" method="post">
+                <button
+                  type="submit"
+                  name="setvoteto"
+                  value="<%= myVote === 1 ? 0 : 1 %>"
+                  class="vote-button <%= myVote === 1 ? 'active-vote' : '' %>"
+                >
+                  +
+                </button>
+                <div class="vote-score"><%= score %></div>
+                <button
+                  type="submit"
+                  name="setvoteto"
+                  value="<%= myVote === -1 ? 0 : -1 %>"
+                  class="vote-button <%= myVote === -1 ? 'active-vote' : '' %>"
+                >
+                  -
+                </button>
+              </form>
+            <% } else { %>
+              <div class="vote-score"><%= score %></div>
+            <% } %>
+          </div>
+
+          <!-- POST CONTENT -->
+          <div>
+            <h1><%= post.title %></h1>
+
+            <% if (post.link) { %>
+              <p>
+                <a href="<%= post.link %>" target="_blank" rel="noopener">
+                  <%= post.link %>
+                </a>
+              </p>
+            <% } %>
+
+            <p><%= post.description %></p>
+
+            <p class="post-meta">
+              Posted by <strong><%= post.creator.uname %></strong>
+              in 
+              <a href="/subs/show/<%= post.subgroup %>">/<%= post.subgroup %></a>
+              ·
+              <small><%= new Date(post.timestamp).toLocaleString() %></small>
+            </p>
+          </div>
+        </header>
+
+        <!-- OWNER ACTIONS -->
+        <% if (user && post.creator.id === user.id) { %>
+          <div class="post-actions">
+            <a role="button" href="/posts/edit/<%= post.id %>">Edit</a>
+            <a role="button" class="secondary" href="/posts/deleteconfirm/<%= post.id %>">
+              Delete
+            </a>
+          </div>
+        <% } %>
+      </article>
+
+      <!-- COMMENTS SECTION -->
+      <section class="comments">
+        <h2>Comments</h2>
+
+        <% if (!post.comments || post.comments.length === 0) { %>
+          <p>No comments yet.</p>
+        <% } else { %>
+          <ul>
+            <% post.comments.forEach(function(comment) { %>
+              <li class="comment">
+                <p><%= comment.description %></p>
+                <p class="post-meta">
+                  by
+                  <strong>
+                    <%= comment.creator && comment.creator.uname 
+                          ? comment.creator.uname
+                          : ('User #' + comment.creator)
+                    %>
+                  </strong>
+                  ·
+                  <small><%= new Date(comment.timestamp).toLocaleString() %></small>
+                </p>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+
+        <!-- COMMENT FORM -->
+        <% if (user) { %>
+          <form
+            action="/posts/comment-create/<%= post.id %>"
+            method="post"
+            class="comment-form"
+          >
+            <label for="description">Add a comment</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="3"
+              placeholder="Write something..."
+            ></textarea>
+            <button type="submit">Post comment</button>
+          </form>
+        <% } else { %>
+          <p>You must be logged in to comment.</p>
+        <% } %>
+
+      </section>
+    </main>
+  </body>
+</html>

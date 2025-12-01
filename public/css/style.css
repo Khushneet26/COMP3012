@@ -1,0 +1,86 @@
+.authOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+
+.post-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.vote-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 3rem;
+}
+
+.vote-button {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vote-score {
+  font-weight: 600;
+}
+
+.active-vote {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.post-main a {
+  text-decoration: none;
+}
+
+.post-main a:hover {
+  text-decoration: underline;
+}
+
+.post-meta {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.post-detail {
+  margin-top: 1.5rem;
+}
+
+.post-detail-header {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.post-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.comments {
+  margin-top: 2rem;
+}
+
+.comment {
+  margin-bottom: 1rem;
+}
+
+.comment-form textarea {
+  width: 100%;
+}
+
+.error {
+  color: #b91c1c;
+}
+
